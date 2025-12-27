@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Product</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Add Product</h2>
+
+    <div class="form-box">
+        <form th:action="@{/save-product}" th:object="${product}" method="post">
+
+            <p>
+                Product Name:
+                <input type="text" th:field="*{productName}">
+                <span class="error" th:errors="*{productName}"></span>
+            </p>
+
+            <p>
+                Product Category:
+                <input type="text" th:field="*{productCategory}">
+                <span class="error" th:errors="*{productCategory}"></span>
+            </p>
+
+            <p>
+                Product Price:
+                <input type="number" step="0.01" th:field="*{productPrice}">
+                <span class="error" th:errors="*{productPrice}"></span>
+            </p>
+
+            <p>
+                Product Quantity:
+                <input type="number" th:field="*{productQuantity}">
+                <span class="error" th:errors="*{productQuantity}"></span>
+            </p>
+
+            <div class="actions">
+                <button type="submit" class="btn-link">Save Product</button>
+                <a th:href="@{/home}" class="btn-link">Back to Home</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

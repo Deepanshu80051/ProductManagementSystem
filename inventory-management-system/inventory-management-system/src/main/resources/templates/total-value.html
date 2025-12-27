@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Total Inventory Value</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Total Inventory Value</h2>
+
+    <p class="center-text">
+        The total value of all products available in inventory is:
+    </p>
+
+    <p class="center-text">
+        <b th:text="${totalValue}"></b>
+    </p>
+
+    <div class="actions">
+        <a th:href="@{/home}" class="btn-link">Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

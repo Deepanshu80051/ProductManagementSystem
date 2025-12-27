@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Search Product</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Search Product</h2>
+
+    <div class="form-box">
+        <form th:action="@{/search-product}" method="post">
+
+            <p class="center-text">
+                Enter Product ID:
+            </p>
+
+            <input type="number" name="productId">
+
+            <div class="actions">
+                <button type="submit" class="btn-link">Search</button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="center-text" th:if="${product != null}">
+        <p><b>Name:</b> <span th:text="${product.productName}"></span></p>
+        <p><b>Category:</b> <span th:text="${product.productCategory}"></span></p>
+        <p><b>Price:</b> <span th:text="${product.productPrice}"></span></p>
+        <p><b>Quantity:</b> <span th:text="${product.productQuantity}"></span></p>
+    </div>
+
+    <p class="error" th:text="${errorMessage}"></p>
+
+    <div class="actions">
+        <a th:href="@{/home}" class="btn-link">Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

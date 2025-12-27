@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Home</h2>
+
+    <p class="center-text">
+        Choose one of the following options to manage your inventory.
+    </p>
+
+    <div class="actions">
+        <a th:href="@{/add-product}" class="btn-link">Add Product</a>
+        <a th:href="@{/products}" class="btn-link">View Inventory</a>
+        <a th:href="@{/search}" class="btn-link">Search Product</a>
+        <a th:href="@{/total-value}" class="btn-link">Total Inventory Value</a>
+    </div>
+
+    <p th:if="${inventoryEmpty}" class="error">
+        Inventory is empty. Please add products first.
+    </p>
+
+</div>
+
+</body>
+</html>

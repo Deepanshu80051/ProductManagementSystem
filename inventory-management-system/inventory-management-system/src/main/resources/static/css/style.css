@@ -1,0 +1,242 @@
+/* Base page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background-color: #fafafa;
+    color: #1a1a1a;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Main centered container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: #ffffff;
+    padding: 40px;
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 32px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a1a;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 15px;
+}
+
+/* Centered paragraphs */
+.center-text {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4a4a4a;
+    font-size: 15px;
+}
+
+/* Action buttons container */
+.actions {
+    text-align: center;
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Link styled as button */
+.btn-link {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 1px solid #1a1a1a;
+    text-decoration: none;
+    color: #1a1a1a;
+    cursor: pointer;
+    background-color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+}
+
+.btn-link:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+button.btn-link {
+    font-family: inherit;
+}
+
+/* Centered form */
+.form-box {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Form inputs */
+.form-box p {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-box input[type="text"],
+.form-box input[type="number"] {
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d0;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: border-color 0.2s ease;
+}
+
+.form-box input[type="text"]:focus,
+.form-box input[type="number"]:focus {
+    outline: none;
+    border-color: #1a1a1a;
+}
+
+/* Search form specific styling */
+.form-box form[action*="search-product"] p {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.form-box form[action*="search-product"] input {
+    margin-top: 0;
+    width: 200px;
+}
+
+/* Error messages */
+.error {
+    color: #d32f2f;
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+    font-size: 14px;
+}
+
+table thead {
+    background-color: #fafafa;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #4a4a4a;
+}
+
+table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Product details display */
+.center-text p {
+    margin-bottom: 10px;
+}
+
+.center-text b {
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+        margin: 20px auto;
+    }
+
+    .form-box {
+        width: 100%;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-link {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    table th,
+    table td {
+        padding: 8px;
+    }
+
+    /* Make table scrollable on small screens */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* Welcome page specific styling */
+body:has(.container h1:first-of-type) .container {
+    text-align: center;
+    max-width: 700px;
+}
+
+/* Empty state message */
+p.error:not([th\:text]) {
+    text-align: center;
+    padding: 15px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 2px;
+    margin-top: 20px;
+}
